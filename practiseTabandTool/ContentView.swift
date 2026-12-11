@@ -7,15 +7,32 @@
 
 import SwiftUI
 
+struct AppBackgroundColor: View {
+    var body: some View {
+        LinearGradient(colors: [.blue,.purple], startPoint: .topLeading, endPoint: .bottomTrailing)
+            .ignoresSafeArea()
+    }
+        
+}
+
+struct AppBackgroundColor1: View {
+    var body: some View {
+        LinearGradient(colors: [.purple,.blue], startPoint: .topLeading, endPoint: .bottomTrailing)
+            .ignoresSafeArea()
+    }
+        
+}
+
+
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack{
+            AppBackgroundColor()
+            VStack {
+                AppCoordinatorView()
+            }
+            .padding()
         }
-        .padding()
     }
 }
 
